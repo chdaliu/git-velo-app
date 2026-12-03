@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var REPO = "chdaliu/git-velo-app";
+  var REPO = "orvellake/git-velo-app";
   var RELEASES = "https://github.com/" + REPO + "/releases";
   var API = "https://api.github.com/repos/" + REPO + "/releases/latest";
   var LANG_KEY = "gitvelo:lang";
