@@ -1,7 +1,7 @@
 title: GitVelo
 tagline: macOS Git 图形管理工具
 tagline_en: Git GUI for macOS
-description: GitVelo — macOS Git 图形管理工具，Apple Silicon 与 Intel 安装包官方下载。
+description: GitVelo — macOS Git 图形管理工具，当前提供 Apple Silicon 与 Intel 通用安装包；Windows 与 Linux 版本将在后续加入。
 url: https://orvellake.github.io
 baseurl: /git-velo-app
 lang: zh-CN

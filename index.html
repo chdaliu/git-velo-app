@@ -1,9 +1,10 @@
 ---
 title: GitVelo
-description: GitVelo — macOS Git 图形管理工具，Apple Silicon 与 Intel 安装包官方下载。
+description: GitVelo — macOS Git 图形管理工具，当前提供 Apple Silicon 与 Intel 通用安装包；Windows 与 Linux 版本将在后续加入。
 ---
 
 {% capture icon_mac %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>{% endcapture %}
+{% capture icon_clock %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{% endcapture %}
 {% capture icon_hash %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.6c0 4.1-2.9 7.3-7 9.4-4.1-2.1-7-5.3-7-9.4V6z"/><path d="M9 12l2.2 2.2L15.4 10"/></svg>{% endcapture %}
 
 <header class="site-header">
@@ -22,7 +23,7 @@ description: GitVelo — macOS Git 图形管理工具，Apple Silicon 与 Intel 
 
     <div class="nav-actions">
       <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">EN</button>
-      <a class="btn btn-sm btn-ghost" href="https://github.com/orvellake/git-velo-app/releases/latest">
+      <a class="btn btn-sm btn-ghost" href="https://github.com/orvellake/git-velo-app/releases">
         <span data-zh="发布页" data-en="Releases">发布页</span>
       </a>
     </div>
@@ -39,11 +40,11 @@ description: GitVelo — macOS Git 图形管理工具，Apple Silicon 与 Intel 
       <h1 class="wordmark">GitVelo</h1>
 
       <p class="lead"
-         data-zh="用图形界面浏览仓库、管理分支与提交。当前提供 macOS 版本（Apple Silicon 与 Intel），安装包从 GitHub Releases 直接分发。"
-         data-en="Browse repositories, manage branches and commits through a native GUI. macOS builds (Apple Silicon and Intel) are available now, distributed straight from GitHub Releases.">用图形界面浏览仓库、管理分支与提交。当前提供 macOS 版本（Apple Silicon 与 Intel），安装包从 GitHub Releases 直接分发。</p>
+         data-zh="用图形界面浏览仓库、管理分支与提交。当前仅提供 macOS 版本（Apple Silicon 与 Intel 通用包），Windows、Linux 等平台将在后续加入。"
+         data-en="Browse repositories, manage branches and commits through a native GUI. The macOS Universal build (Apple Silicon and Intel) is available now; Windows and Linux are coming later.">用图形界面浏览仓库、管理分支与提交。当前仅提供 macOS 版本（Apple Silicon 与 Intel 通用包），Windows、Linux 等平台将在后续加入。</p>
 
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" href="https://github.com/orvellake/git-velo-app/releases/latest">
+        <a class="btn btn-primary btn-lg" href="https://github.com/orvellake/git-velo-app/releases">
           <span data-zh="下载最新版" data-en="Download latest">下载最新版</span>
           <span class="version-chip" data-latest-version hidden></span>
         </a>
@@ -63,8 +64,8 @@ description: GitVelo — macOS Git 图形管理工具，Apple Silicon 与 Intel 
     <div class="wrap">
       <div class="section-head">
         <h2 data-zh="下载" data-en="Download">下载</h2>
-        <p data-zh="当前发布 macOS 安装包，按处理器架构选择。每个 Release 同时提供 SHA256SUMS 校验文件。"
-           data-en="macOS builds are available today — pick the package for your chip. Every release also ships a SHA256SUMS file.">当前发布 macOS 安装包，按处理器架构选择。每个 Release 同时提供 SHA256SUMS 校验文件。</p>
+        <p data-zh="当前仅提供 macOS Universal 安装包，同时支持 Apple Silicon 与 Intel；Windows、Linux 等平台后续加入。每个 Release 同时提供 SHA256SUMS 校验文件。"
+           data-en="A single macOS Universal build is available today, supporting both Apple Silicon and Intel; Windows and Linux will follow later. Every release also ships a SHA256SUMS file.">当前仅提供 macOS Universal 安装包，同时支持 Apple Silicon 与 Intel；Windows、Linux 等平台后续加入。每个 Release 同时提供 SHA256SUMS 校验文件。</p>
       </div>
 
       <div class="grid grid-platforms">
@@ -73,25 +74,11 @@ description: GitVelo — macOS Git 图形管理工具，Apple Silicon 与 Intel 
             <span class="platform-icon">{{ icon_mac }}</span>
             <div>
               <h3>macOS</h3>
-              <p class="platform-meta">Apple Silicon</p>
+              <p class="platform-meta" data-zh="通用包" data-en="Universal">通用包</p>
             </div>
           </div>
-          <p class="platform-file mono">.dmg · arm64</p>
-          <a class="btn btn-sm btn-primary" data-asset="mac-arm64" href="https://github.com/orvellake/git-velo-app/releases/latest">
-            <span data-zh="下载" data-en="Download">下载</span>
-          </a>
-        </article>
-
-        <article class="card platform-card">
-          <div class="platform-head">
-            <span class="platform-icon">{{ icon_mac }}</span>
-            <div>
-              <h3>macOS</h3>
-              <p class="platform-meta">Intel</p>
-            </div>
-          </div>
-          <p class="platform-file mono">.dmg · x64</p>
-          <a class="btn btn-sm btn-primary" data-asset="mac-x64" href="https://github.com/orvellake/git-velo-app/releases/latest">
+          <p class="platform-file mono">.dmg · Apple Silicon + Intel</p>
+          <a class="btn btn-sm btn-primary" data-asset="mac" href="https://github.com/orvellake/git-velo-app/releases">
             <span data-zh="下载" data-en="Download">下载</span>
           </a>
         </article>
@@ -105,9 +92,21 @@ description: GitVelo — macOS Git 图形管理工具，Apple Silicon 与 Intel 
             </div>
           </div>
           <p class="platform-file mono">SHA256SUMS</p>
-          <a class="btn btn-sm btn-ghost" data-asset="checksums" href="https://github.com/orvellake/git-velo-app/releases/latest">
+          <a class="btn btn-sm btn-ghost" data-asset="checksums" href="https://github.com/orvellake/git-velo-app/releases">
             <span data-zh="查看" data-en="View">查看</span>
           </a>
+        </article>
+
+        <article class="card platform-card platform-card--muted">
+          <div class="platform-head">
+            <span class="platform-icon">{{ icon_clock }}</span>
+            <div>
+              <h3>Windows / Linux</h3>
+              <p class="platform-meta" data-zh="后续加入" data-en="Coming later">后续加入</p>
+            </div>
+          </div>
+          <p class="platform-file mono" data-zh="暂未提供" data-en="Not available yet">暂未提供</p>
+          <span class="btn btn-sm btn-ghost" aria-disabled="true" data-zh="敬请期待" data-en="Stay tuned">敬请期待</span>
         </article>
       </div>
     </div>
@@ -136,7 +135,8 @@ description: GitVelo — macOS Git 图形管理工具，Apple Silicon 与 Intel 
           <h3 data-zh="系统要求" data-en="Requirements">系统要求</h3>
           <ol class="steps">
             <li data-zh="Apple Silicon（M 系列）或 Intel 处理器的 Mac。" data-en="A Mac with Apple Silicon (M-series) or an Intel processor.">Apple Silicon（M 系列）或 Intel 处理器的 Mac。</li>
-            <li data-zh="下载时注意选择与自己芯片匹配的 .dmg。" data-en="Pick the .dmg that matches your chip when downloading.">下载时注意选择与自己芯片匹配的 .dmg。</li>
+            <li data-zh="安装包为 Universal 版本，同时支持 Apple Silicon 与 Intel，无需选择架构。"
+                data-en="The Universal build supports both Apple Silicon and Intel — no architecture choice is needed.">安装包为 Universal 版本，同时支持 Apple Silicon 与 Intel，无需选择架构。</li>
             <li data-zh="升级时直接安装新版本覆盖旧版本，配置与仓库数据会保留。"
                 data-en="To upgrade, install the new version over the old one — settings and repository data are preserved.">升级时直接安装新版本覆盖旧版本，配置与仓库数据会保留。</li>
           </ol>

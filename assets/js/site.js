@@ -4,7 +4,7 @@
 
   var REPO = "orvellake/git-velo-app";
   var RELEASES = "https://github.com/" + REPO + "/releases";
-  var API = "https://api.github.com/repos/" + REPO + "/releases/latest";
+  var API = "https://api.github.com/repos/" + REPO + "/releases?per_page=1";
   var LANG_KEY = "gitvelo:lang";
   var RELEASE_KEY = "gitvelo:latest-release";
   var RELEASE_TTL = 10 * 60 * 1000;
@@ -78,6 +78,7 @@
     var singleDmg = dmgs.length === 1 ? dmgs[0] : null;
 
     return {
+      "mac": singleDmg || firstWhere(dmgs, function () { return true; }),
       "mac-arm64": singleDmg || firstWhere(dmgs, function (asset) {
         return ARCH_ARM.test(asset.name);
       }),
@@ -101,7 +102,7 @@
     }
 
     var links = resolveAssets(release.assets || []);
-    var fallback = release.html_url || RELEASES + "/latest";
+    var fallback = release.html_url || RELEASES;
 
     document.querySelectorAll("[data-asset]").forEach(function (el) {
       var asset = links[el.getAttribute("data-asset")];
@@ -141,7 +142,8 @@
       .then(function (res) {
         return res.ok ? res.json() : null;
       })
-      .then(function (release) {
+      .then(function (data) {
+        var release = Array.isArray(data) ? data[0] : data;
         if (!release || !release.tag_name) return;
         cacheRelease(release);
         applyRelease(release);
